@@ -61,10 +61,12 @@ pillow = { version = ">=13.0.0", optional = true }
 # Optional Excel export
 openpyxl = { version = ">=3.1", optional = true }
 
-# Optional documentation
-sphinx = { version = ">=7.0", optional = true }
-sphinx-rtd-theme = { version = ">=2.0", optional = true }
-sphinx-autodoc-typehints = { version = ">=1.25", optional = true }
+# Optional documentation. Sphinx 9.2+ is required for Docutils >= 0.23.1 (security fixes)
+# and only supports Python >= 3.13, so the Sphinx stack is gated to Python >= 3.13.
+docutils = { version = ">=0.23.1", optional = true }
+sphinx = { version = ">=9.2", optional = true, markers = "python_version >= '3.13'" }
+sphinx-rtd-theme = { version = ">=3.1.1", optional = true, markers = "python_version >= '3.13'" }
+sphinx-autodoc-typehints = { version = ">=1.25", optional = true, markers = "python_version >= '3.13'" }
 
 # Optional QR code generation
 segno = { version = ">=1.6", optional = true }
@@ -96,7 +98,7 @@ excel = ["openpyxl"]
 qr = ["segno"]
 markdown = ["markdown"]
 picklists = ["django-countries", "django-localflavor"]
-docs = ["sphinx", "sphinx-rtd-theme", "sphinx-autodoc-typehints"]
+docs = ["docutils", "sphinx", "sphinx-rtd-theme", "sphinx-autodoc-typehints"]
 all = [
   "redis",
   "django-auth-ldap", "python-ldap",

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Usage: ./scripts/bump_version.sh <new_version>
+# Usage: ./scripts/bump_version.sh [new_version]
+# Omit the version to choose a major, minor, or patch bump interactively.
 # Example: ./scripts/bump_version.sh 0.13.4
 #
 # This script:
@@ -10,12 +11,6 @@
 #   5. Pushes main + the tag  →  triggers the PyPI publish workflow
 set -euo pipefail
 
-NEW_VERSION="${1:-}"
-if [[ -z "$NEW_VERSION" ]]; then
-  echo "Usage: $0 <new_version>  (e.g. $0 0.13.4)"
-  exit 1
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -23,6 +18,28 @@ cd "$REPO_DIR"
 
 # Detect current version from pyproject.toml
 OLD_VERSION=$(python3 -c "import tomllib; data=tomllib.load(open('pyproject.toml','rb')); print(data['tool']['poetry']['version'])")
+NEW_VERSION="${1:-}"
+if [[ -z "$NEW_VERSION" ]]; then
+  echo "Current version: $OLD_VERSION"
+  if [[ ! "$OLD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Cannot bump automatically. Specify the new version with $0 <new_version>." >&2
+    exit 1
+  fi
+  IFS=. read -r major minor patch <<< "$OLD_VERSION"
+  while true; do
+    read -r -p "Enter the version change type (major/minor/patch): " change_type || exit 1
+    case "${change_type,,}" in
+      major) NEW_VERSION="$((10#$major + 1)).0.0" ;;
+      minor) NEW_VERSION="$major.$((10#$minor + 1)).0" ;;
+      patch) NEW_VERSION="$major.$minor.$((10#$patch + 1))" ;;
+      *)
+        echo "Invalid input. Please enter 'major', 'minor', or 'patch'."
+        continue
+        ;;
+    esac
+    break
+  done
+fi
 echo "Bumping $OLD_VERSION → $NEW_VERSION"
 
 # 1. Update pyproject.toml

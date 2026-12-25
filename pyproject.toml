@@ -25,13 +25,15 @@ include = [
 
 [tool.poetry.dependencies]
 python = ">=3.11,<4.0"
-Django = ">=5.2.18,<7.0,!=6.0.0,!=6.0.1,!=6.0.2,!=6.0.3,!=6.0.4,!=6.0.5,!=6.0.6,!=6.0.7,!=6.0.8,!=6.1.0,!=6.1.1"
+Django = ">=5.2.20,<7.0,!=6.0.0,!=6.0.1,!=6.0.2,!=6.0.3,!=6.0.4,!=6.0.5,!=6.0.6,!=6.0.7,!=6.0.8,!=6.0.9,!=6.0.10,!=6.1.0,!=6.1.1,!=6.1.2,!=6.1.3"
+# Django permits older sqlparse releases affected by GHSA-xmww-55xg-h3vc.
+sqlparse = ">=0.6.1"
 django-crispy-forms = ">=2.0"
 crispy-bootstrap5 = ">=2.0"
 django-nested-admin = ">=4.0"
 celery = ">=5.3"
 python-decouple = ">=3.8"
-requests = ">=2.31"
+requests = ">=2.33.0"
 nh3 = ">=0.3.2"
 redis = { version = ">=5.0", optional = true }
 
@@ -42,10 +44,10 @@ python3-saml = { version = ">=1.16", optional = true }
 
 # Optional LDAP dependencies (already supported)
 django-auth-ldap = { version = ">=4.0", optional = true }
-python-ldap = { version = ">=3.4", optional = true }
+python-ldap = { version = ">=3.4.5", optional = true }
 
 # Optional database drivers
-mssql-django = { version = ">=1.3", optional = true }
+mssql-django = { version = ">=1.4.1", optional = true }
 pyodbc = { version = ">=5.0", optional = true }
 psycopg2-binary = { version = ">=2.9", optional = true }
 mysqlclient = { version = ">=2.2", optional = true }
@@ -55,7 +57,7 @@ google-auth = { version = ">=2.20", optional = true }
 google-api-python-client = { version = ">=2.100", optional = true }
 
 # Optional PDF generation
-weasyprint = { version = ">=60.0", optional = true }
+weasyprint = { version = ">=70.0", optional = true }
 pillow = { version = ">=13.0.0", optional = true }
 
 # Optional Excel export
@@ -72,14 +74,14 @@ sphinx-autodoc-typehints = { version = ">=1.25", optional = true, markers = "pyt
 segno = { version = ">=1.6", optional = true }
 
 # Optional Markdown rendering for display_text fields
-markdown = { version = ">=3.4", optional = true }
+markdown = { version = ">=3.8.1", optional = true }
 
 # Optional picklist dependencies (country + US state field types)
 django-countries = { version = ">=7.0", optional = true }
 django-localflavor = { version = ">=4.0", optional = true }
 
 # Optional dev/test dependencies
-pytest = { version = ">=7.4", optional = true }
+pytest = { version = ">=9.0.3", optional = true }
 pytest-django = { version = ">=4.5", optional = true }
 pytest-cov = { version = ">=4.1", optional = true }
 ruff = { version = ">=0.4", optional = true }
@@ -115,7 +117,7 @@ all = [
 dev = ["pytest", "pytest-django", "pytest-cov", "ruff"]
 
 [tool.poetry.group.dev.dependencies]
-pytest = ">=7.4"
+pytest = ">=9.0.3"
 pytest-django = ">=4.5"
 pytest-cov = ">=4.1"
 black = ">=23.0"
@@ -123,9 +125,9 @@ isort = ">=5.12"
 flake8 = ">=6.0"
 mypy = ">=1.5"
 django-stubs = ">=4.2"
-twine = "^6.2.0"
+twine = "^7.0.0"
 jaraco-context = ">=6.1.0"
-ruff = "^0.14.3"
+ruff = "^0.17.8"
 
 [build-system]
 requires = ["poetry-core>=1.7.0"]

@@ -6,11 +6,17 @@ permissions, analytics visibility, inactive API user, and public rate-limit issu
 
 ## Runtime and dependencies
 
-Use Python 3.11 or newer. Python 3.10 has reached end of life, and the patched
+Use Python 3.11 or newer. Python 3.10 has reached end of life, and the
 Pillow 13 PDF dependency requires Python 3.11. Django security minimums are
-5.2.18, 6.0.9, and 6.1.2. The package rejects earlier vulnerable 6.x patch releases.
+5.2.20, 6.0.11, and 6.1.4. The package rejects earlier vulnerable 6.x patch releases.
 The lock resolves 5.2 LTS on Python 3.11–3.12 and 6.1 on Python 3.13+; deployments
-remaining on LTS should explicitly constrain `Django>=5.2.18,<5.3`.
+remaining on LTS should explicitly constrain `Django>=5.2.20,<5.3`.
+
+The optional `pdf` and `all` extras include Pillow 13.0.0, which is affected by
+[CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+The package does not call `PIL.ImageMath`. The lock audit still reports the
+advisory until a fixed release is available. If you do not need PDF generation,
+install only the individual extras you use.
 
 Regenerate deployed environments from the updated dependencies/lock, including
 optional PDF dependencies. Vitest and the development dependency jaraco.context

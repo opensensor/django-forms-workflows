@@ -7,7 +7,7 @@ Get Django Forms Workflows up and running in 10 minutes!
 ## Prerequisites
 
 - Python 3.11 or higher
-- Django 5.2.18+, 6.0.9+, or 6.1.2+
+- Django 5.2.20+, 6.0.11+, or 6.1.4+
 - PostgreSQL 14+ (recommended) or MySQL 8.0+
 
 ## Installation

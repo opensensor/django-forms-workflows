@@ -347,7 +347,7 @@ graph TB
 ## Requirements
 
 - Python 3.11+
-- Django 5.2.18+, 6.0.9+, or 6.1.2+ (security patch minimums)
+- Django 5.2.20+, 6.0.11+, or 6.1.4+ (security patch minimums)
 - PostgreSQL, MySQL, or SQLite (PostgreSQL recommended for production)
 - Optional: Celery 5.0+ with Redis/Valkey for background task processing
 - Optional: `openpyxl` for Excel spreadsheet field support (`pip install django-forms-workflows[excel]`)

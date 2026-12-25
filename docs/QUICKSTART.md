@@ -358,6 +358,13 @@ Check out the example project in the repository:
 git clone https://github.com/opensensor/django-forms-workflows.git
 cd django-forms-workflows/example_project
 pip install -r requirements.txt
+
+# Local development environment (required by secure defaults)
+export DJANGO_DEBUG=1
+export DJANGO_SECRET_KEY="dev-only-secret-key-change-me"
+export DJANGO_ALLOWED_HOSTS="localhost,127.0.0.1"
+export DJANGO_CACHE_BACKEND="django.core.cache.backends.locmem.LocMemCache"
+
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver

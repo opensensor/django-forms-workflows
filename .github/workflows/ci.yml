@@ -143,4 +143,4 @@ jobs:
       - run: pip install pip-audit poetry
       - run: poetry check --lock
       - name: Audit all locked Python dependencies, including extras and tooling
-        run: python scripts/audit_lock.py
+        run: python scripts/audit_lock.py --warn-unpatched-imagemath

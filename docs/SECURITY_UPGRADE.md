@@ -14,8 +14,11 @@ remaining on LTS should explicitly constrain `Django>=5.2.20,<5.3`.
 
 The optional `pdf` and `all` extras include Pillow 13.0.0, which is affected by
 [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
-The package does not call `PIL.ImageMath`. The lock audit still reports the
-advisory until a fixed release is available. If you do not need PDF generation,
+Neither this package nor WeasyPrint 70.0 calls `PIL.ImageMath`. CI uses
+`--warn-unpatched-imagemath` to report this one finding as a warning while
+pip-audit lists no fix. A listed fix, a different Pillow or WeasyPrint version,
+or an ImageMath reference in package Python code disables the exception.
+The default local audit remains strict. If you do not need PDF generation,
 install only the individual extras you use.
 
 Regenerate deployed environments from the updated dependencies/lock, including

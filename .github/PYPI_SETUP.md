@@ -47,27 +47,19 @@ This guide explains how to set up automated publishing to PyPI when you push a v
 **Name:** `TEST_PYPI_API_TOKEN`  
 **Value:** The Test PyPI API token you generated
 
-## Step 3: First Manual Upload (Recommended)
+## Step 3: Preview the release locally
 
-For the first release, it's recommended to manually upload to PyPI to register the project:
+In a clean checkout with a Python 3.11 virtual environment activated, run
 
 ```bash
-# Install build tools
-pip install build twine
-
-# Build the package
-python -m build
-
-# Upload to Test PyPI (optional - for testing)
-twine upload --repository testpypi dist/*
-
-# Upload to PyPI
-twine upload dist/*
+python -m pip install -r .github/publishing-requirements.txt
+pipenv build
+pipenv publish --dry-run --non-interactive --repository testpypi
 ```
 
-You'll be prompted for your PyPI username and password/token:
-- Username: `__token__`
-- Password: Your API token (including the `pypi-` prefix)
+Pipenv uses the Poetry backend and saves the wheel and source archive from
+this build. The preview checks both files with Twine without uploading them.
+Run both commands from the same directory with the same Pipenv cache.
 
 ## Step 4: Publishing a New Version
 
@@ -75,27 +67,8 @@ Once the GitHub Actions workflow is set up, publishing is automatic:
 
 ### 1. Update Version Numbers
 
-Update the version in these files:
-- `django_forms_workflows/__init__.py`
-- `setup.py`
-- `pyproject.toml`
-- `CHANGELOG.md`
-
-Example for version 0.2.0:
-
-```python
-# django_forms_workflows/__init__.py
-__version__ = '0.2.0'
-```
-
-```python
-# setup.py
-setup(
-    name='django-forms-workflows',
-    version='0.2.0',
-    ...
-)
-```
+Set `version` under `[tool.poetry]` in `pyproject.toml`. The package reads
+its version from installed metadata. For example,
 
 ```toml
 # pyproject.toml
@@ -142,12 +115,10 @@ git push origin v0.2.0
 
 ### 5. Automated Publishing
 
-The GitHub Actions workflow will automatically:
-1. ✅ Verify the tag version matches the package version
-2. ✅ Build the distribution packages (wheel and source)
-3. ✅ Check the packages with twine
-4. ✅ Publish to PyPI (for stable releases)
-5. ✅ Create a GitHub Release with the distribution files
+The publishing workflow verifies the tag against the Poetry version,
+runs `pipenv build`, then uses `pipenv publish --non-interactive` to check
+and upload the saved distributions. Tags containing `-rc` target TestPyPI.
+Other matching tags target PyPI. The changelog workflow creates the GitHub release.
 
 ## Release Types
 
@@ -186,10 +157,8 @@ This will publish to **Test PyPI** only (if configured).
 
 **Problem:** Tag version doesn't match package version
 
-**Solution:** Ensure all version numbers are updated:
-- `django_forms_workflows/__init__.py`
-- `setup.py`
-- `pyproject.toml`
+**Solution:** The tag without its leading `v` must exactly match the
+`[tool.poetry]` version in `pyproject.toml`.
 
 ### Error: Package already exists
 
@@ -215,7 +184,7 @@ This will publish to **Test PyPI** only (if configured).
 
 **Solution:**
 - Choose a different package name
-- Update `name` in `setup.py` and `pyproject.toml`
+- Update `name` in `pyproject.toml`
 - Update all references in documentation
 
 ## Best Practices

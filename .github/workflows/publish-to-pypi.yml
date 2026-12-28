@@ -10,25 +10,24 @@ jobs:
     name: Build and publish Python distribution to PyPI
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # required for creating GitHub releases
-      id-token: write  # required for PyPI trusted publishing (OIDC)
-    
+      contents: read
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v7
       with:
         fetch-depth: 0  # Fetch all history for proper versioning
-    
+
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
         python-version: '3.11'
-    
+
     - name: Install build dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install build twine wheel setuptools
-    
+        python -m pip install -r .github/publishing-requirements.txt
+
     - name: Verify version matches tag
       run: |
         TAG_VERSION=${GITHUB_REF#refs/tags/v}
@@ -39,32 +38,24 @@ jobs:
           echo "Error: Tag version ($TAG_VERSION) does not match package version ($PACKAGE_VERSION)"
           exit 1
         fi
-    
+
     - name: Build distribution packages
-      run: |
-        python -m build
-        ls -lh dist/
-    
-    - name: Check distribution packages
-      run: |
-        twine check dist/*
-    
+      run: pipenv build
+
     - name: Publish to Test PyPI
       if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref, '-rc')
       env:
         TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.TEST_PYPI_API_TOKEN }}
-      run: |
-        twine upload --repository testpypi dist/*
-    
+      run: pipenv publish --non-interactive --repository testpypi
+
     - name: Publish to PyPI
       if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-rc')
       env:
         TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-      run: |
-        twine upload dist/*
-    
+      run: pipenv publish --non-interactive --repository pypi
+
     # GitHub Release is created by the changelog.yml workflow
     # which uses Claude AI to generate release notes.
 

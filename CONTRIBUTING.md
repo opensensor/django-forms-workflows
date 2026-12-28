@@ -255,12 +255,9 @@ registry.register('api', APIDataSource)
 
 ## Release Process
 
-1. Update version in `__init__.py` and `setup.py`
-2. Update `CHANGELOG.md`
-3. Create a git tag: `git tag v0.2.0`
-4. Push tag: `git push origin v0.2.0`
-5. Build package: `python setup.py sdist bdist_wheel`
-6. Upload to PyPI: `twine upload dist/*`
+Follow the [publishing guide](.github/PYPI_SETUP.md) to preview the build
+with Pipenv and push a version tag matching `pyproject.toml`. The tag triggers
+the upload workflow.
 
 ## Questions?
 
